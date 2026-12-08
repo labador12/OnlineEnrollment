@@ -2,13 +2,15 @@
 
 Responsive student and registrar portal built with HTML, CSS, and plain JavaScript. There are no frontend framework or package dependencies. Serve `index.html` and the `assets` directory from the PHP application, with the API routes below available at `/api`. The frontend expects the PHP session cookie to authenticate requests.
 
+For the current PHP API routes, authentication rules, database tables, and XAMPP setup, see [BACKEND.md](BACKEND.md).
+
 ## XAMPP database setup
 
-The MySQL schema is in [database/online_enrollment.sql](database/online_enrollment.sql). To import it with XAMPP:
+The MySQL schema is in [database/sql/online_enrollment.sql](database/sql/online_enrollment.sql). To import it with XAMPP:
 
 1. Open the XAMPP Control Panel and start **MySQL**.
 2. Open `http://localhost/phpmyadmin`.
-3. Select **Import**, choose `database/online_enrollment.sql`, and select **Import** at the bottom of the page.
+3. Select **Import**, choose `database/sql/online_enrollment.sql`, and select **Import** at the bottom of the page.
 4. Confirm that the `online_enrollment` database and its nine tables appear in phpMyAdmin.
 
 The schema creates the database, tables, keys, and relationships. The PHP API still needs to connect to `online_enrollment` and implement the routes below; the SQL import does not create those PHP endpoints. The `users.password` column must contain hashes produced by PHP `password_hash()`, never plain text. Create the initial administrator through a trusted setup process rather than an open public registration form.
@@ -70,7 +72,7 @@ Place this project inside XAMPP’s web directory, for example:
 C:\xampp\htdocs\OnlineEnrollment
 ```
 
-Start **Apache** and **MySQL** in the XAMPP Control Panel. Import [database/online_enrollment.sql](database/online_enrollment.sql) in phpMyAdmin. Then test the connection in a browser:
+Start **Apache** and **MySQL** in the XAMPP Control Panel. Import [database/sql/online_enrollment.sql](database/sql/online_enrollment.sql) in phpMyAdmin. Then test the connection in a browser:
 
 ```text
 http://localhost/OnlineEnrollment/api/health
